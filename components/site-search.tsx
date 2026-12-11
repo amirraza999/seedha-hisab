@@ -12,6 +12,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { tools } from "@/lib/tools";
+import { toolKeywords } from "@/lib/tool-search";
 import { guides } from "@/lib/guides";
 
 export function SiteSearch() {
@@ -57,7 +58,7 @@ export function SiteSearch() {
             {tools.map((tool) => (
               <CommandItem
                 key={tool.slug}
-                value={`${tool.name} ${tool.description} ${tool.category}`}
+                value={`${tool.name} ${tool.description} ${tool.category} ${(toolKeywords[tool.slug] ?? []).join(" ")}`}
                 onSelect={() => go(`/tools/${tool.slug}`)}
               >
                 {tool.name}

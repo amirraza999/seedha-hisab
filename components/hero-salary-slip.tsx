@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { salaryTax } from "@/lib/calculations";
+import { inLakhCrore } from "@/lib/format";
 
 const rs = (n: number) =>
   `Rs ${Math.round(Number.isFinite(n) ? n : 0).toLocaleString("en-PK")}`;
@@ -38,10 +39,14 @@ export function HeroSalarySlip() {
             maxLength={15}
             enterKeyHint="done"
             value={salary}
+            onFocus={(e) => e.currentTarget.select()}
             onChange={(e) => setSalary(e.target.value)}
             className="h-14 w-full rounded-xl border border-slate-300 bg-[#f8fafc] pl-12 pr-4 text-2xl font-bold text-[#102a43] outline-none focus:border-[#087f5b] focus:bg-white"
           />
         </div>
+        {inLakhCrore(monthly) && (
+          <p className="mt-1.5 text-sm font-semibold text-[#087f5b]">= Rs {inLakhCrore(monthly)} a month</p>
+        )}
       </div>
       <dl className="mt-4 divide-y divide-dashed divide-slate-300 px-5" aria-live="polite">
         <div className="flex justify-between gap-4 py-2.5">

@@ -1,7 +1,8 @@
 "use client";
 
-import { Children, useState } from "react";
-import { Copy, Share2 } from "lucide-react";
+import { Children, useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Copy, Share2 } from "lucide-react";
+import { inLakhCrore } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { codProfit, darazFbdProfit, darazFbmProfit, discountCalc, electricityBill2026, electricityEstimate, freelancerTax, isBulkyItem, landConvert, marginCalc, propertyWithholding, requiredForMargin, salaryTax, sipFutureValue } from "@/lib/calculations";
@@ -13,7 +14,9 @@ const money = (n: number) => `Rs ${Math.round(Number.isFinite(n) ? n : 0).toLoca
 const num = (value: string) => Math.max(0, Number(value.replace(/[^0-9.]/g, "")) || 0);
 
 function Field({ label, value, onChange, suffix, hint }: { label: string; value: string; onChange: (v: string) => void; suffix?: string; hint?: string }) {
-  return <label className="grid gap-2 text-sm font-bold text-slate-700"><span>{label}</span><span className="relative"><Input value={value} inputMode="decimal" onChange={e => onChange(e.target.value)} className="h-12 rounded-xl border-slate-300 bg-white pr-14 text-base font-semibold focus-visible:ring-emerald-500" /><span className="pointer-events-none absolute right-4 top-3.5 text-xs font-bold text-slate-500">{suffix}</span></span>{hint && <small className="font-normal leading-5 text-slate-500">{hint}</small>}</label>;
+  // Rupee amounts are also read back in lakh/crore, the way people say them.
+  const spoken = suffix === "PKR" ? inLakhCrore(num(value)) : null;
+  return <label className="grid gap-2 text-sm font-bold text-slate-700"><span>{label}</span><span className="relative"><Input value={value} inputMode="decimal" enterKeyHint="done" autoComplete="off" onFocus={e => e.currentTarget.select()} onChange={e => onChange(e.target.value)} className="h-12 rounded-xl border-slate-300 bg-white pr-14 text-base font-semibold focus-visible:ring-emerald-500" /><span className="pointer-events-none absolute right-4 top-3.5 text-xs font-bold text-slate-500">{suffix}</span></span>{spoken && <small className="-mt-1 font-semibold text-[#087f5b]">= Rs {spoken}</small>}{hint && <small className="font-normal leading-5 text-slate-500">{hint}</small>}</label>;
 }
 
 function SelectField({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
@@ -30,19 +33,36 @@ function WhatsAppIcon({ size = 16 }: { size?: number }) {
 
 function Result({ title, primary, rows, formula, note, children }: { title: string; primary: string; rows: [string, string][]; formula?: string; note?: string; children?: React.ReactNode }) {
   const shareText = `${title}: ${primary}\n${rows.map(([a,b]) => `${a}: ${b}`).join("\n")}\nCalculated with Seedha Hisab`;
-  async function copy() { await navigator.clipboard?.writeText(shareText); }
+  const ref = useRef<HTMLElement>(null);
+  const [below, setBelow] = useState(false);
+  const [copied, setCopied] = useState(false);
+  // On phones the result sits under the inputs; keep the answer in view while typing.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setBelow(!e.isIntersecting && e.boundingClientRect.top > 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  async function copy() { await navigator.clipboard?.writeText(shareText); setCopied(true); setTimeout(() => setCopied(false), 1800); }
   async function share() { if (navigator.share) await navigator.share({ title, text: shareText }); else await copy(); }
   function whatsapp() { window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer"); }
-  return <section aria-live="polite" className="overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)]">
+  return <>
+  <section ref={ref} aria-live="polite" className="scroll-mt-20 overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)]">
     <div className="border-b border-white/10 p-6"><p className="text-sm font-semibold text-emerald-200">{title}</p><p className="mt-2 text-3xl font-extrabold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">{primary}</p>{note && <p className="mt-3 text-sm leading-6 text-slate-300">{note}</p>}{children && <div className="mt-4">{children}</div>}</div>
     <dl className="grid gap-px bg-white/10 sm:grid-cols-2">{rows.map(([label,value]) => <div key={label} className="bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1 text-base font-bold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl>
     {formula && <div className="border-t border-white/10 px-6 py-4 text-sm text-slate-300"><strong className="text-white">Formula: </strong>{formula}</div>}
     <div className="flex flex-wrap gap-2 border-t border-white/10 p-4">
-      <Button onClick={copy} variant="secondary" className="rounded-xl"><Copy size={16} /> Copy result</Button>
+      <Button onClick={copy} variant="secondary" className="rounded-xl">{copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied" : "Copy result"}</Button>
       <Button onClick={whatsapp} className="rounded-xl bg-[#25D366] text-[#06251c] hover:bg-[#1fbd5a]"><WhatsAppIcon /> WhatsApp</Button>
       <Button onClick={share} className="rounded-xl bg-emerald-500 text-[#06251c] hover:bg-emerald-400"><Share2 size={16} /> Share</Button>
     </div>
-  </section>;
+  </section>
+  {below && <button type="button" onClick={() => ref.current?.scrollIntoView({ behavior: "smooth", block: "start" })} className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-2xl bg-[#102a43] px-4 py-3 text-left text-white shadow-[0_10px_30px_rgba(15,42,67,.35)] lg:hidden" style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}>
+    <span className="min-w-0"><span className="block text-xs font-semibold text-emerald-200">{title}</span><span className="block truncate text-xl font-extrabold">{primary}</span></span>
+    <span className="flex shrink-0 items-center gap-1 text-sm font-bold text-emerald-200">Details <ChevronDown size={16} aria-hidden="true" /></span>
+  </button>}
+  </>;
 }
 
 export function CalculatorClient({ slug }: { slug: ToolSlug }) {
