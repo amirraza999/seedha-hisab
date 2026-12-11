@@ -76,6 +76,7 @@ export default function Home() {
                 {quickLinks.map((q) => (
                   <Link
                     key={q.slug}
+                    data-press
                     href={`/tools/${q.slug}`}
                     className="inline-flex min-h-9 items-center rounded-full border border-slate-300 bg-white px-3.5 text-sm font-semibold text-[#102a43] hover:border-[#087f5b] hover:text-[#087f5b]"
                   >

@@ -35,6 +35,8 @@ export function HeroSalarySlip() {
           <input
             id="hero-salary"
             inputMode="numeric"
+            maxLength={15}
+            enterKeyHint="done"
             value={salary}
             onChange={(e) => setSalary(e.target.value)}
             className="h-14 w-full rounded-xl border border-slate-300 bg-[#f8fafc] pl-12 pr-4 text-2xl font-bold text-[#102a43] outline-none focus:border-[#087f5b] focus:bg-white"
@@ -42,17 +44,17 @@ export function HeroSalarySlip() {
         </div>
       </div>
       <dl className="mt-4 divide-y divide-dashed divide-slate-300 px-5" aria-live="polite">
-        <div className="flex justify-between py-2.5">
-          <dt className="text-slate-600">Tax every month</dt>
-          <dd className="font-bold text-[#102a43]">{rs(r.monthlyTax)}</dd>
+        <div className="flex justify-between gap-4 py-2.5">
+          <dt className="shrink-0 text-slate-600">Tax every month</dt>
+          <dd className="min-w-0 text-right font-bold text-[#102a43] [overflow-wrap:anywhere]">{rs(r.monthlyTax)}</dd>
         </div>
-        <div className="flex justify-between py-2.5">
-          <dt className="text-slate-600">Tax for the year</dt>
-          <dd className="font-bold text-[#102a43]">{rs(r.annualTax)}</dd>
+        <div className="flex justify-between gap-4 py-2.5">
+          <dt className="shrink-0 text-slate-600">Tax for the year</dt>
+          <dd className="min-w-0 text-right font-bold text-[#102a43] [overflow-wrap:anywhere]">{rs(r.annualTax)}</dd>
         </div>
-        <div className="flex items-baseline justify-between py-3">
-          <dt className="font-semibold text-[#102a43]">Take-home each month</dt>
-          <dd className="whitespace-nowrap text-xl font-extrabold text-[#087f5b] sm:text-2xl">{rs(r.monthlyTakeHome)}</dd>
+        <div className="flex items-baseline justify-between gap-4 py-3">
+          <dt className="shrink-0 font-semibold text-[#102a43]">Take-home each month</dt>
+          <dd className="min-w-0 text-right text-xl font-extrabold [overflow-wrap:anywhere] text-[#087f5b] sm:text-2xl">{rs(r.monthlyTakeHome)}</dd>
         </div>
       </dl>
       <div className="flex items-center justify-between gap-3 rounded-b-2xl border-t border-slate-200 bg-[#f8fafc] px-5 py-3 text-sm">

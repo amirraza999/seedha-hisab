@@ -6,6 +6,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
   const Icon = tool.icon;
   return (
     <Link
+      data-press="card"
       href={`/tools/${tool.slug}`}
       className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-emerald-400 hover:bg-emerald-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
     >

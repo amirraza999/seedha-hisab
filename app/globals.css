@@ -42,7 +42,22 @@
 html { scroll-behavior:smooth; }
 body { min-width:320px; background:#fff; color:var(--foreground); font-family:var(--font-sans); }
 ::selection { background:#b7f0dc; color:#102a43; }
-button,a,input,select { -webkit-tap-highlight-color:transparent; }
+/* Mobile-native layer (Emil Kowalski's mobile-native + design-eng rules) */
+:root { --ease-out:cubic-bezier(.23,1,.32,1); }
+html { -webkit-tap-highlight-color:transparent; }
+/* No 300ms double-tap wait on controls */
+button,a,select,summary,[role="button"],input[type="checkbox"] { touch-action:manipulation; }
+/* Long-press on a control should not select its label */
+button,[role="button"],nav a,[data-press] { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+/* Press feedback lands on finger-down, not on release */
+button:not(:disabled),[data-press] { transition:transform 160ms var(--ease-out), background-color 160ms, border-color 160ms, color 160ms; }
+button:not(:disabled):active,[data-press]:active { transform:scale(.97); }
+[data-press="card"]:active { transform:scale(.99); }
+/* Installed PWA: no pull-to-refresh fighting the app, nothing under the notch */
+@media (display-mode: standalone) {
+  html,body { overscroll-behavior-y:none; }
+  body { padding-bottom:env(safe-area-inset-bottom,0px); }
+}
 .section-title { margin-top:.5rem; max-width:46rem; color:#102a43; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.08; font-weight:800; letter-spacing:-.03em; }
 .info-card { border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; background:#fff; }
 .info-card h2 { color:#102a43; font-size:1.05rem; font-weight:850; }
@@ -56,6 +71,6 @@ button,a,input,select { -webkit-tap-highlight-color:transparent; }
 .guide-prose li { margin-top:.6rem; line-height:1.75; }
 .formula-box { margin-top:1.25rem; overflow-x:auto; border:1px solid #b7e4d2; border-radius:.75rem; background:#edf7f3; padding:1rem 1.25rem; color:#102a43; font-size:.95rem; line-height:1.7; font-weight:800; }
 /* Reduced motion: drop movement, keep instant state feedback (colour, border) intact. */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-property:color,background-color,border-color,opacity!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active,[data-press]:active{transform:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-property:color,background-color,border-color,opacity!important}}
 :focus-visible { outline:2px solid #087f5b; outline-offset:2px; }
 input::placeholder { color:#64748b; }

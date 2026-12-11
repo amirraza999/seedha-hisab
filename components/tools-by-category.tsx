@@ -11,6 +11,7 @@ export function ToolsByCategory() {
         {categories.map((category) => (
           <a
             key={category}
+            data-press
             href={`#${categorySlug(category)}`}
             className="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-[#102a43] hover:border-emerald-400 hover:text-[#087f5b]"
           >

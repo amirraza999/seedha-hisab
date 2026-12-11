@@ -1,3 +1,4 @@
+import { ScrollCurrentIntoView } from "@/components/scroll-current-into-view";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -135,12 +136,14 @@ export default async function ToolPage({
           </div>
         </div>
         <nav
+          id="switch-calculator"
           aria-label="Switch calculator"
-          className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
+          className="relative -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
         >
           {tools.map((t) => (
             <Link
               key={t.slug}
+              data-press
               href={`/tools/${t.slug}`}
               aria-current={t.slug === tool.slug ? "page" : undefined}
               className={`inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-xs font-bold ${
@@ -153,6 +156,7 @@ export default async function ToolPage({
             </Link>
           ))}
         </nav>
+        <ScrollCurrentIntoView navId="switch-calculator" />
         <section className="py-5 sm:py-6">
           <CalculatorClient slug={slug as ToolSlug} />
         </section>
