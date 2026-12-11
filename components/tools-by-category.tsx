@@ -6,7 +6,7 @@ export function ToolsByCategory() {
     <>
       <nav
         aria-label="Calculator categories"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
       >
         {categories.map((category) => (
           <a

@@ -63,7 +63,7 @@ export function HeroSalarySlip() {
         </span>
         <Link
           href="/tools/salary-tax-calculator-pakistan"
-          className="shrink-0 font-bold text-[#087f5b] underline decoration-[#087f5b]/30 underline-offset-4 hover:decoration-[#087f5b]"
+          className="-my-2 shrink-0 py-2 font-bold text-[#087f5b] underline decoration-[#087f5b]/30 underline-offset-4 hover:decoration-[#087f5b]"
         >
           Full breakdown
         </Link>

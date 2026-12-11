@@ -142,12 +142,12 @@ export default function Home() {
                   {codRows.map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4 py-2.5">
                       <dt className="text-slate-600">{label}</dt>
-                      <dd className="text-right font-bold text-[#102a43]">{value}</dd>
+                      <dd className="shrink-0 whitespace-nowrap text-right font-bold text-[#102a43]">{value}</dd>
                     </div>
                   ))}
                   <div className="flex items-baseline justify-between gap-4 py-3">
                     <dt className="font-semibold text-[#102a43]">Profit left</dt>
-                    <dd className="text-right text-xl font-extrabold text-[#087f5b]">
+                    <dd className="shrink-0 whitespace-nowrap text-right text-xl font-extrabold text-[#087f5b]">
                       {rs(codExample.profit)}
                     </dd>
                   </div>

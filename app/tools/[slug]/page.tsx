@@ -138,7 +138,7 @@ export default async function ToolPage({
         <nav
           id="switch-calculator"
           aria-label="Switch calculator"
-          className="relative -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
+          className="scrollbar-none relative -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
         >
           {tools.map((t) => (
             <Link
