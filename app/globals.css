@@ -43,7 +43,6 @@ html { scroll-behavior:smooth; }
 body { min-width:320px; background:#fff; color:var(--foreground); font-family:var(--font-sans); }
 ::selection { background:#b7f0dc; color:#102a43; }
 button,a,input,select { -webkit-tap-highlight-color:transparent; }
-.eyebrow { color:#087f5b; font-size:.75rem; line-height:1rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; }
 .section-title { margin-top:.5rem; max-width:46rem; color:#102a43; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.08; font-weight:900; letter-spacing:-.035em; }
 .info-card { border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; background:#fff; }
 .info-card h2 { color:#102a43; font-size:1.05rem; font-weight:850; }
@@ -55,5 +54,8 @@ button,a,input,select { -webkit-tap-highlight-color:transparent; }
 .guide-prose p { margin-top:1rem; color:#526171; font-size:1rem; line-height:1.85; }
 .guide-prose ul { margin-top:1rem; padding-left:1.25rem; list-style:disc; color:#526171; }
 .guide-prose li { margin-top:.6rem; line-height:1.75; }
-.formula-box { margin-top:1.25rem; overflow-x:auto; border-left:4px solid #087f5b; border-radius:.75rem; background:#edf7f3; padding:1rem 1.25rem; color:#102a43; font-size:.95rem; line-height:1.7; font-weight:800; }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.formula-box { margin-top:1.25rem; overflow-x:auto; border:1px solid #b7e4d2; border-radius:.75rem; background:#edf7f3; padding:1rem 1.25rem; color:#102a43; font-size:.95rem; line-height:1.7; font-weight:800; font-variant-numeric:tabular-nums; }
+/* Reduced motion: drop movement, keep instant state feedback (colour, border) intact. */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-property:color,background-color,border-color,opacity!important}}
+:focus-visible { outline:2px solid #087f5b; outline-offset:2px; }
+input::placeholder { color:#64748b; }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GuideSearch } from "@/components/guide-search";
@@ -45,11 +45,7 @@ export default function GuidesPage() {
       <main>
         <section className="border-b border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="flex max-w-3xl items-center gap-3 text-[#087f5b]">
-              <BookOpenCheck size={26} />
-              <p className="eyebrow">Guides · The knowledge layer</p>
-            </div>
-            <h1 className="mt-4 max-w-4xl text-4xl font-black tracking-[-.04em] text-[#102a43] sm:text-6xl">
+            <h1 className="max-w-4xl text-4xl font-black tracking-[-.04em] text-[#102a43] sm:text-6xl">
               Pakistan tax, salary and money guides
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
@@ -74,7 +70,7 @@ export default function GuidesPage() {
           </div>
         </section>
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <p className="eyebrow">Featured references</p>
+          <h2 className="text-xl font-black text-[#102a43]">Featured references</h2>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             {featured.map((guide) => (
               <Link
@@ -95,7 +91,7 @@ export default function GuidesPage() {
                   Open reference{" "}
                   <ArrowRight
                     size={16}
-                    className="transition group-hover:translate-x-1"
+                    className="transition motion-safe:group-hover:translate-x-1"
                   />
                 </span>
               </Link>
@@ -104,7 +100,6 @@ export default function GuidesPage() {
         </section>
         <section className="border-y border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-            <p className="eyebrow">Find an answer</p>
             <h2 className="section-title">Search all Guides</h2>
             <div className="mt-7">
               <GuideSearch guides={guides} />
@@ -112,7 +107,6 @@ export default function GuidesPage() {
           </div>
         </section>
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <p className="eyebrow">Browse by need</p>
           <h2 className="section-title">Focused topic clusters</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {guideCategories.map((category) => {

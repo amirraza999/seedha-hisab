@@ -143,7 +143,7 @@ export default async function ToolPage({
               key={t.slug}
               href={`/tools/${t.slug}`}
               aria-current={t.slug === tool.slug ? "page" : undefined}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${
+              className={`inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-xs font-bold ${
                 t.slug === tool.slug
                   ? "border-[#102a43] bg-[#102a43] text-white"
                   : "border-slate-200 bg-white text-[#102a43] hover:border-emerald-400 hover:text-[#087f5b]"
@@ -157,7 +157,7 @@ export default async function ToolPage({
           <CalculatorClient slug={slug as ToolSlug} />
         </section>
         <section className="border-t border-slate-200 pt-10">
-          <p className="eyebrow">The short answer</p>
+          <h2 className="text-xl font-black text-[#102a43]">The short answer</h2>
           <p className="mt-3 max-w-3xl text-lg leading-8 text-slate-600">
             {d.answer}
           </p>
@@ -184,8 +184,7 @@ export default async function ToolPage({
           <div className="flex items-start gap-3">
             <Info className="mt-1 shrink-0 text-[#087f5b]" />
             <div>
-              <p className="eyebrow">Sources & verification</p>
-              <h2 className="mt-2 text-xl font-black text-[#102a43]">
+              <h2 className="text-xl font-black text-[#102a43]">
                 {d.period}
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600">
@@ -216,8 +215,7 @@ export default async function ToolPage({
         </section>
         {relatedGuides.length > 0 && (
           <section className="py-12">
-            <p className="eyebrow">Understand the calculation</p>
-            <h2 className="mt-2 text-2xl font-black text-[#102a43]">
+            <h2 className="text-2xl font-black text-[#102a43]">
               Related Guides
             </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -235,7 +233,7 @@ export default async function ToolPage({
                     Read guide{" "}
                     <ArrowRight
                       size={15}
-                      className="transition group-hover:translate-x-1"
+                      className="transition motion-safe:group-hover:translate-x-1"
                     />
                   </span>
                 </Link>
@@ -245,7 +243,7 @@ export default async function ToolPage({
         )}
         {related.length > 0 && (
           <section className="py-14">
-            <p className="eyebrow">Related calculators</p>
+            <h2 className="text-2xl font-black text-[#102a43]">Related calculators</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {related.map((t) => (
                 <Link
@@ -255,7 +253,7 @@ export default async function ToolPage({
                 >
                   {t.name}
                   <ArrowRight
-                    className="mt-4 text-[#087f5b] transition group-hover:translate-x-1"
+                    className="mt-4 text-[#087f5b] transition motion-safe:group-hover:translate-x-1"
                     size={18}
                   />
                 </Link>

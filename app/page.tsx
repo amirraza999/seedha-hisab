@@ -60,7 +60,6 @@ export default function Home() {
       <SiteHeader />
       <main>
         <section className="relative overflow-hidden border-b border-slate-200 bg-[#f6f9fc]">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#087f5b] via-[#1ea97c] to-[#102a43]" />
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
             <div className="text-center lg:text-left">
               <h1 className="text-3xl font-black tracking-[-.04em] text-[#102a43] sm:text-4xl lg:text-5xl">
@@ -79,7 +78,7 @@ export default function Home() {
                   <Link
                     key={q.slug}
                     href={`/tools/${q.slug}`}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#102a43] hover:border-emerald-400 hover:text-[#087f5b]"
+                    className="inline-flex min-h-9 items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-[#102a43] hover:border-emerald-400 hover:text-[#087f5b]"
                   >
                     {q.label}
                   </Link>
@@ -117,10 +116,9 @@ export default function Home() {
 
         <section className="border-y border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-            <p className="eyebrow">Made for real decisions</p>
-            <h2 className="section-title">See the complete money picture</h2>
+            <h2 className="section-title mt-0">See the complete money picture</h2>
             <div className="mt-8 grid gap-5 lg:grid-cols-2">
-              <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_45px_rgba(15,42,67,.08)]">
+              <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="aspect-[3/2] overflow-hidden bg-white">
                   <img
                     src="/images/cod-ecommerce-profit-tools.webp"
@@ -133,8 +131,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <p className="eyebrow">For online sellers</p>
-                  <h3 className="mt-2 text-2xl font-black tracking-tight text-[#102a43]">
+                  <h3 className="text-2xl font-black tracking-tight text-[#102a43]">
                     Know the profit after delivery failures and real costs.
                   </h3>
                   <p className="mt-3 leading-7 text-slate-600">
@@ -157,7 +154,7 @@ export default function Home() {
                   </div>
                 </div>
               </article>
-              <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_45px_rgba(15,42,67,.08)]">
+              <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="aspect-[3/2] overflow-hidden bg-white">
                   <img
                     src="/images/property-bills-personal-finance.webp"
@@ -170,8 +167,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <p className="eyebrow">For home and property</p>
-                  <h3 className="mt-2 text-2xl font-black tracking-tight text-[#102a43]">
+                  <h3 className="text-2xl font-black tracking-tight text-[#102a43]">
                     Measure land, estimate bills and plan personal finances.
                   </h3>
                   <p className="mt-3 leading-7 text-slate-600">
@@ -201,8 +197,7 @@ export default function Home() {
         <section className="border-y border-slate-200 bg-white">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[.8fr_1.2fr]">
             <div>
-              <p className="eyebrow">Built for trust</p>
-              <h2 className="section-title">
+              <h2 className="section-title mt-0">
                 An answer is only useful when you can check it.
               </h2>
               <p className="mt-4 max-w-xl leading-7 text-slate-600">
@@ -217,7 +212,7 @@ export default function Home() {
                 Read our methodology <ArrowRight size={17} />
               </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <dl className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
               {[
                 [
                   FileText,
@@ -242,21 +237,20 @@ export default function Home() {
               ].map(([Icon, title, text]) => {
                 const I = Icon as typeof FileText;
                 return (
-                  <div
-                    className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"
-                    key={String(title)}
-                  >
-                    <I className="text-[#087f5b]" size={22} />
-                    <h3 className="mt-5 font-extrabold text-[#102a43]">
-                      {String(title)}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">
-                      {String(text)}
-                    </p>
+                  <div className="flex gap-3" key={String(title)}>
+                    <I className="mt-0.5 shrink-0 text-[#087f5b]" size={20} aria-hidden="true" />
+                    <div>
+                      <dt className="font-extrabold text-[#102a43]">
+                        {String(title)}
+                      </dt>
+                      <dd className="mt-1 text-sm leading-6 text-slate-600">
+                        {String(text)}
+                      </dd>
+                    </div>
                   </div>
                 );
               })}
-            </div>
+            </dl>
           </div>
         </section>
 
@@ -264,8 +258,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
             <div className="flex items-end justify-between gap-6">
               <div>
-                <p className="eyebrow">Guides</p>
-                <h2 className="section-title">
+                <h2 className="section-title mt-0">
                   Understand what sits behind the answer
                 </h2>
               </div>
@@ -284,10 +277,10 @@ export default function Home() {
                   <Link
                     href={`/guides/${guide.slug}`}
                     key={guide.slug}
-                    className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(15,42,67,.05)] hover:border-emerald-300"
+                    className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-emerald-300"
                   >
-                    <p className="eyebrow">{guide.category}</p>
-                    <h3 className="mt-4 text-xl font-black leading-7 text-[#102a43]">
+                    <p className="text-xs font-semibold text-slate-500">{guide.category}</p>
+                    <h3 className="mt-2 text-xl font-black leading-7 text-[#102a43]">
                       {guide.title}
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">
@@ -297,7 +290,7 @@ export default function Home() {
                       Read guide{" "}
                       <ArrowRight
                         size={15}
-                        className="transition group-hover:translate-x-1"
+                        className="transition motion-safe:group-hover:translate-x-1"
                       />
                     </span>
                   </Link>

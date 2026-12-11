@@ -36,3 +36,8 @@ yarn-error.log*
 
 # typescript
 next-env.d.ts
+
+# Local Claude/agent skills (dev tooling, not site code)
+.agents/
+.claude/skills/
+skills-lock.json

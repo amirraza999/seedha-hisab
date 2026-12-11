@@ -13,7 +13,7 @@ const money = (n: number) => `Rs ${Math.round(Number.isFinite(n) ? n : 0).toLoca
 const num = (value: string) => Math.max(0, Number(value.replace(/[^0-9.]/g, "")) || 0);
 
 function Field({ label, value, onChange, suffix, hint }: { label: string; value: string; onChange: (v: string) => void; suffix?: string; hint?: string }) {
-  return <label className="grid gap-2 text-sm font-bold text-slate-700"><span>{label}</span><span className="relative"><Input value={value} inputMode="decimal" onChange={e => onChange(e.target.value)} className="h-12 rounded-xl border-slate-300 bg-white pr-14 text-base font-semibold focus-visible:ring-emerald-500" /><span className="pointer-events-none absolute right-4 top-3.5 text-xs font-bold text-slate-400">{suffix}</span></span>{hint && <small className="font-normal leading-5 text-slate-500">{hint}</small>}</label>;
+  return <label className="grid gap-2 text-sm font-bold text-slate-700"><span>{label}</span><span className="relative"><Input value={value} inputMode="decimal" onChange={e => onChange(e.target.value)} className="h-12 rounded-xl border-slate-300 bg-white pr-14 text-base font-semibold focus-visible:ring-emerald-500" /><span className="pointer-events-none absolute right-4 top-3.5 text-xs font-bold text-slate-500">{suffix}</span></span>{hint && <small className="font-normal leading-5 text-slate-500">{hint}</small>}</label>;
 }
 
 function SelectField({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
@@ -34,8 +34,8 @@ function Result({ title, primary, rows, formula, note, children }: { title: stri
   async function share() { if (navigator.share) await navigator.share({ title, text: shareText }); else await copy(); }
   function whatsapp() { window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer"); }
   return <section aria-live="polite" className="overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)]">
-    <div className="border-b border-white/10 p-6"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300">{title}</p><p className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{primary}</p>{note && <p className="mt-3 text-sm leading-6 text-slate-300">{note}</p>}{children && <div className="mt-4">{children}</div>}</div>
-    <dl className="grid gap-px bg-white/10 sm:grid-cols-2">{rows.map(([label,value]) => <div key={label} className="bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1 text-base font-bold">{value}</dd></div>)}</dl>
+    <div className="border-b border-white/10 p-6"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300">{title}</p><p className="mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl">{primary}</p>{note && <p className="mt-3 text-sm leading-6 text-slate-300">{note}</p>}{children && <div className="mt-4">{children}</div>}</div>
+    <dl className="grid gap-px bg-white/10 sm:grid-cols-2">{rows.map(([label,value]) => <div key={label} className="bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1 text-base font-bold tabular-nums">{value}</dd></div>)}</dl>
     {formula && <div className="border-t border-white/10 px-6 py-4 text-sm text-slate-300"><strong className="text-white">Formula: </strong>{formula}</div>}
     <div className="flex flex-wrap gap-2 border-t border-white/10 p-4">
       <Button onClick={copy} variant="secondary" className="rounded-xl"><Copy size={16} /> Copy result</Button>
@@ -130,7 +130,7 @@ export function CalculatorClient({ slug }: { slug: ToolSlug }) {
           <section key={title} aria-live="polite" className={`min-w-0 overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)] ${r === (fbm.profit >= fbd.profit ? fbm : fbd) ? "ring-2 ring-emerald-400" : ""}`}>
             <div className="border-b border-white/10 p-6">
               <p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300">{title}</p>
-              <p className={`mt-2 text-3xl font-black tracking-tight sm:text-4xl ${r.profit < 0 ? "text-red-400" : ""}`}>{money(r.profit)}</p>
+              <p className={`mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl ${r.profit < 0 ? "text-red-400" : ""}`}>{money(r.profit)}</p>
               <p className="mt-2 text-sm leading-6 text-slate-300">You get {money(r.profit + r.costTotal)} · Margin {r.margin.toFixed(1)}% · ROI {r.roi.toFixed(1)}%</p>
             </div>
             <dl className="grid min-w-0 gap-px bg-white/10 sm:grid-cols-2">{lines.map(([label,value]) => <div key={label} className="min-w-0 bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">− {label}</dt><dd className="mt-1 text-base font-bold">{money(value)}</dd></div>)}</dl>

@@ -7,10 +7,10 @@ export function ToolCard({ tool }: { tool: Tool }) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_16px_38px_rgba(15,42,67,.09)]"
+      className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-emerald-400 hover:bg-emerald-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
     >
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-[#087f5b]">
-        <Icon size={21} />
+        <Icon size={21} aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
         <h3 className="text-base font-extrabold leading-snug tracking-tight text-[#102a43]">
