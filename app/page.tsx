@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -15,7 +14,34 @@ import { HomeSearch } from "@/components/home-search";
 import { HeroSalarySlip } from "@/components/hero-salary-slip";
 import { quickLinks } from "@/lib/tools";
 import { guides } from "@/lib/guides";
+import { codProfit, landConvert } from "@/lib/calculations";
 import { coreKeywords, SITE_URL } from "@/lib/seo";
+
+const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-PK")}`;
+const sqft = (n: number) => n.toLocaleString("en-PK", { maximumFractionDigits: 2 });
+
+// Worked example using the COD calculator's own default inputs.
+const cod = { price: 2500 };
+const codExample = codProfit({
+  productCost: 1200, sellingPrice: cod.price, orders: 100, deliveryRate: 70,
+  courier: 220, returnCourier: 180, packaging: 70, codFee: 1, adSpend: 15000, overhead: 8000,
+});
+const codRows: [string, string][] = [
+  ["Delivered / returned", `${codExample.delivered.toFixed(0)} / ${codExample.returned.toFixed(0)} parcels`],
+  ["Cash collected", rs(codExample.sales)],
+  ["All costs, ads and returns included", rs(codExample.totalCost)],
+  ["Margin on what you collected", `${codExample.margin.toFixed(1)}%`],
+];
+
+const marlaRows = [
+  { standard: 225, where: "Common in housing societies" },
+  { standard: 250, where: "Alternate urban standard" },
+  { standard: 272.25, where: "Traditional revenue records" },
+].map((m) => ({
+  ...m,
+  five: sqft(landConvert(5, "marla", m.standard).sqFt),
+  kanal: sqft(landConvert(1, "kanal", m.standard).sqFt),
+}));
 
 export const metadata: Metadata = {
   title: {
@@ -101,78 +127,97 @@ export default function Home() {
 
         <section className="border-y border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-            <h2 className="section-title mt-0">See the complete money picture</h2>
-            <div className="mt-8 grid gap-5 lg:grid-cols-2">
-              <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <div className="aspect-[3/2] overflow-hidden bg-white">
-                  <img
-                    src="/images/cod-ecommerce-profit-tools.webp"
-                    alt="COD e-commerce parcel, order screen, calculator and profit chart"
-                    width={1100}
-                    height={734}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
-                    Know the profit after delivery failures and real costs.
-                  </h3>
-                  <p className="mt-3 leading-7 text-slate-600">
-                    Model COD orders, courier charges, returns, advertising,
-                    margins and break-even performance.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Link
-                      href="/tools/cod-profit-calculator"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#102a43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#163b5e]"
-                    >
-                      COD profit <ArrowRight size={16} />
-                    </Link>
-                    <Link
-                      href="/tools/profit-margin-calculator"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-[#102a43] hover:border-emerald-400"
-                    >
-                      Margin & markup
-                    </Link>
+            <h2 className="section-title mt-0">See the whole hisab, not just the answer</h2>
+            <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+              <article>
+                <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
+                  COD profit after the parcels that come back
+                </h3>
+                <p className="mt-3 max-w-xl leading-7 text-slate-600">
+                  100 orders at Rs {cod.price.toLocaleString("en-PK")}, with 70% delivered.
+                  Here is where the money goes once returns, courier, packaging and
+                  ads are counted.
+                </p>
+                <dl className="mt-6 divide-y divide-dashed divide-slate-300 rounded-2xl border border-slate-300 bg-white px-5">
+                  {codRows.map(([label, value]) => (
+                    <div key={label} className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-slate-600">{label}</dt>
+                      <dd className="text-right font-bold text-[#102a43]">{value}</dd>
+                    </div>
+                  ))}
+                  <div className="flex items-baseline justify-between gap-4 py-3">
+                    <dt className="font-semibold text-[#102a43]">Profit left</dt>
+                    <dd className="text-right text-xl font-extrabold text-[#087f5b]">
+                      {rs(codExample.profit)}
+                    </dd>
                   </div>
+                </dl>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    data-press
+                    href="/tools/cod-profit-calculator"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#102a43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#163b5e]"
+                  >
+                    Try your own numbers <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    data-press
+                    href="/tools/profit-margin-calculator"
+                    className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-[#102a43] hover:border-[#087f5b]"
+                  >
+                    Margin vs markup
+                  </Link>
                 </div>
               </article>
-              <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <div className="aspect-[3/2] overflow-hidden bg-white">
-                  <img
-                    src="/images/property-bills-personal-finance.webp"
-                    alt="Property plot, electricity meter, calculator and household savings tools"
-                    width={1100}
-                    height={620}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
+
+              <article>
+                <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
+                  One marla is not the same everywhere
+                </h3>
+                <p className="mt-3 max-w-xl leading-7 text-slate-600">
+                  Housing societies, older city areas and revenue records use
+                  different marla sizes. A 5 marla plot can differ by more than
+                  200 sq ft depending on which one your papers follow.
+                </p>
+                <div className="mt-6 overflow-hidden rounded-2xl border border-slate-300 bg-white">
+                  <table className="w-full text-left">
+                    <caption className="sr-only">Plot size in square feet by marla standard</caption>
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-[#f8fafc] text-sm text-slate-600">
+                        <th scope="col" className="px-5 py-3 font-semibold">1 marla</th>
+                        <th scope="col" className="px-3 py-3 text-right font-semibold">5 marla, sq ft</th>
+                        <th scope="col" className="px-5 py-3 text-right font-semibold">1 kanal, sq ft</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-dashed divide-slate-300">
+                      {marlaRows.map((row) => (
+                        <tr key={row.standard}>
+                          <th scope="row" className="px-5 py-2.5 font-bold text-[#102a43]">
+                            {row.standard} sq ft
+                            <span className="block text-xs font-normal text-slate-500">{row.where}</span>
+                          </th>
+                          <td className="whitespace-nowrap px-3 py-2.5 text-right font-bold text-[#102a43]">{row.five}</td>
+                          <td className="whitespace-nowrap px-5 py-2.5 text-right font-bold text-[#102a43]">{row.kanal}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
-                    Measure land, estimate bills and plan personal finances.
-                  </h3>
-                  <p className="mt-3 leading-7 text-slate-600">
-                    Choose the correct marla standard, enter your applicable
-                    electricity tariff and calculate zakat transparently.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Link
-                      href="/tools/marla-to-square-feet-calculator"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#102a43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#163b5e]"
-                    >
-                      Land calculator <ArrowRight size={16} />
-                    </Link>
-                    <Link
-                      href="/tools/electricity-bill-calculator-pakistan"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-[#102a43] hover:border-emerald-400"
-                    >
-                      Bill estimator
-                    </Link>
-                  </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    data-press
+                    href="/tools/marla-to-square-feet-calculator"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#102a43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#163b5e]"
+                  >
+                    Convert your plot <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    data-press
+                    href="/tools/electricity-bill-calculator-pakistan"
+                    className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-[#102a43] hover:border-[#087f5b]"
+                  >
+                    Estimate your bijli bill
+                  </Link>
                 </div>
               </article>
             </div>
