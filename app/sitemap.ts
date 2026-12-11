@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools";
 import { guideCategories, guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
+import { toolContent } from "@/lib/tool-content";
+import { isoDate } from "@/lib/dates";
 
 const infoPages = [
   "about",
@@ -43,13 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...tools.map((tool) => ({
       url: `${SITE_URL}/tools/${tool.slug}`,
-      lastModified,
+      lastModified: new Date(isoDate(toolContent[tool.slug].verified)),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
     ...guides.map((guide) => ({
       url: `${SITE_URL}/guides/${guide.slug}`,
-      lastModified,
+      lastModified: new Date(isoDate(guide.verified)),
       changeFrequency:
         guide.freshness === "Evergreen"
           ? ("yearly" as const)

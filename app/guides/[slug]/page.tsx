@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isoDate } from "@/lib/dates";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
@@ -208,9 +209,11 @@ function GuidePage({ slug }: { slug: string }) {
     description: guide.description,
     image: `${base}${categoryImage(guide.category)}`,
     datePublished: "2026-09-10",
-    dateModified: "2026-09-11",
-    author: { "@type": "Organization", name: "Seedha Hisab Editorial" },
-    publisher: { "@type": "Organization", name: "Seedha Hisab" },
+    dateModified: isoDate(guide.verified, "2026-09-11"),
+    inLanguage: "en-PK",
+    author: { "@type": "Organization", name: "Seedha Hisab Editorial", url: `${base}/editorial-policy` },
+    publisher: { "@type": "Organization", "@id": `${base}/#organization`, name: "Seedha Hisab", logo: `${base}/icon-512.png` },
+    isPartOf: { "@id": `${base}/#website` },
     mainEntityOfPage: `${base}/guides/${guide.slug}`,
   };
   const faqSchema = {

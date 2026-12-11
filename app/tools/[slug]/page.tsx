@@ -11,6 +11,7 @@ import { toolContent } from "@/lib/tool-content";
 import { getGuidesByTool } from "@/lib/guides";
 import { toolRedirects } from "@/lib/redirects";
 import { categoryImage, SITE_URL, toolSeo } from "@/lib/seo";
+import { isoDate } from "@/lib/dates";
 
 export function generateStaticParams() {
   return [...tools.map((t) => t.slug), ...Object.keys(toolRedirects)].map(
@@ -75,6 +76,12 @@ export default async function ToolPage({
         name: seo.title,
         description: seo.description,
         inLanguage: "en-PK",
+        dateModified: isoDate(d.verified),
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": `${SITE_URL}/tools/${tool.slug}#calculator` },
+        citation: d.sourceUrl ? { "@type": "CreativeWork", name: d.source, url: d.sourceUrl } : d.source,
+        temporalCoverage: d.period,
       },
       {
         "@type": "WebApplication",
@@ -85,6 +92,21 @@ export default async function ToolPage({
         isAccessibleForFree: true,
         description: seo.description,
         url: `${SITE_URL}/tools/${tool.slug}`,
+        inLanguage: "en-PK",
+        areaServed: { "@type": "Country", name: "Pakistan" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+        featureList: d.assumptions,
+        provider: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/tools/${tool.slug}#faq`,
+        mainEntity: [
+          { q: `What does the ${tool.name} do?`, a: d.answer },
+          { q: "How is it calculated?", a: d.formula },
+          { q: "Can you show a worked example?", a: d.example },
+          { q: "What does this calculator assume?", a: d.assumptions.join(" ") },
+        ].map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       },
       {
         "@type": "BreadcrumbList",
@@ -168,7 +190,7 @@ export default async function ToolPage({
         </section>
         <section className="grid gap-6 py-10 lg:grid-cols-3">
           <div className="info-card">
-            <h2>How it works</h2>
+            <h2>How is it calculated?</h2>
             <p>{d.formula}</p>
           </div>
           <div className="info-card">
@@ -176,7 +198,7 @@ export default async function ToolPage({
             <p>{d.example}</p>
           </div>
           <div className="info-card">
-            <h2>Important assumptions</h2>
+            <h2>What does this calculator assume?</h2>
             <ul>
               {d.assumptions.map((x) => (
                 <li key={x}>{x}</li>

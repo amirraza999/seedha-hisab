@@ -32,3 +32,11 @@ test("amounts read out in lakh and crore", () => {
   assert.equal(inLakhCrore(25500000), "2.55 crore");
   assert.equal(inLakhCrore(Number.NaN), null);
 });
+
+import { isoDate } from "../lib/dates.ts";
+
+test("verified dates convert to ISO for sitemap and schema", () => {
+  assert.equal(isoDate("18 September 2026"), "2026-09-18");
+  assert.equal(isoDate("1 July 2026"), "2026-07-01");
+  assert.equal(isoDate("soon", "2026-01-01"), "2026-01-01");
+});

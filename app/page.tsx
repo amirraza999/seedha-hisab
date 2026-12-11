@@ -62,9 +62,18 @@ export default function Home() {
         "@id": `${SITE_URL}/#organization`,
         name: "Seedha Hisab",
         url: SITE_URL,
-        logo: `${SITE_URL}/favicon.svg`,
+        logo: `${SITE_URL}/icon-512.png`,
         description:
           "Independent Pakistan calculators with visible formulas, assumptions and sources.",
+        areaServed: { "@type": "Country", name: "Pakistan" },
+        knowsAbout: [
+          "Pakistan salary income tax slabs",
+          "FBR filer and non-filer withholding",
+          "NEPRA electricity tariffs",
+          "Marla and kanal land measurement",
+          "Daraz and COD e-commerce profit",
+          "Zakat calculation",
+        ],
       },
       {
         "@type": "WebSite",
