@@ -34,8 +34,8 @@ function Result({ title, primary, rows, formula, note, children }: { title: stri
   async function share() { if (navigator.share) await navigator.share({ title, text: shareText }); else await copy(); }
   function whatsapp() { window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer"); }
   return <section aria-live="polite" className="overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)]">
-    <div className="border-b border-white/10 p-6"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300">{title}</p><p className="mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl">{primary}</p>{note && <p className="mt-3 text-sm leading-6 text-slate-300">{note}</p>}{children && <div className="mt-4">{children}</div>}</div>
-    <dl className="grid gap-px bg-white/10 sm:grid-cols-2">{rows.map(([label,value]) => <div key={label} className="bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1 text-base font-bold tabular-nums">{value}</dd></div>)}</dl>
+    <div className="border-b border-white/10 p-6"><p className="text-sm font-semibold text-emerald-200">{title}</p><p className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{primary}</p>{note && <p className="mt-3 text-sm leading-6 text-slate-300">{note}</p>}{children && <div className="mt-4">{children}</div>}</div>
+    <dl className="grid gap-px bg-white/10 sm:grid-cols-2">{rows.map(([label,value]) => <div key={label} className="bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1 text-base font-bold">{value}</dd></div>)}</dl>
     {formula && <div className="border-t border-white/10 px-6 py-4 text-sm text-slate-300"><strong className="text-white">Formula: </strong>{formula}</div>}
     <div className="flex flex-wrap gap-2 border-t border-white/10 p-4">
       <Button onClick={copy} variant="secondary" className="rounded-xl"><Copy size={16} /> Copy result</Button>
@@ -91,7 +91,7 @@ export function CalculatorClient({ slug }: { slug: ToolSlug }) {
     function whatsapp() { window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer"); }
     return <div className="grid min-w-0 gap-5">
       <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
-        <p className="mb-1 text-xs font-extrabold uppercase tracking-[.12em] text-slate-500">1. Product details</p>
+        <p className="mb-1 text-sm font-bold text-slate-600">1. Product details</p>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <SelectField label="Category" value={mode.darazCategory} onChange={setDMode("darazCategory")}>{darazCategories.map(c=><option key={c.slug} value={c.slug}>{c.label}</option>)}</SelectField>
           <Field label="Selling price" value={v.darazSp} onChange={setD("darazSp")} suffix="PKR" />
@@ -108,7 +108,7 @@ export function CalculatorClient({ slug }: { slug: ToolSlug }) {
       </div>
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#102a43]">2. FBM · Fulfilled by Merchant</p>
+          <p className="text-sm font-bold text-[#102a43]">2. FBM · Fulfilled by Merchant</p>
           <div className="mt-4 grid gap-3">
             <Field label="Weight" value={v.darazWeight} onChange={setD("darazWeight")} suffix="grams" hint={isBulkyItem(num(v.darazWeight)) ? "Bulky item (8kg+) — a shipping surcharge is applied." : undefined} />
             <SelectField label="Handling mode" value={mode.darazHandlingMode} onChange={setDMode("darazHandlingMode")}><option value="dropoff">Drop-off</option><option value="pickup">Pickup (rider collects)</option></SelectField>
@@ -117,20 +117,20 @@ export function CalculatorClient({ slug }: { slug: ToolSlug }) {
           </div>
         </div>
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#102a43]">2. FBD · Fulfilled by Daraz</p>
+          <p className="text-sm font-bold text-[#102a43]">2. FBD · Fulfilled by Daraz</p>
           <div className="mt-4 grid gap-3">
             <Field label="Pick & Pack fee" value={v.darazPickPack} onChange={setD("darazPickPack")} suffix="PKR" />
             <Field label="Monthly storage fee" value={v.darazStorage} onChange={setD("darazStorage")} suffix="PKR" hint="Only if stock sits longer than about 30 days." />
           </div>
         </div>
       </div>
-      <p className="text-center text-xs font-extrabold uppercase tracking-[.12em] text-slate-500">3. Compare the results below</p>
+      <p className="text-center text-sm font-bold text-slate-600">3. Compare the results below</p>
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         {([["FBM result", fbm, [["Commission",fbm.commissionAmount],["Payment fee",fbm.paymentFeeAmount],["Shipping fee",fbm.shippingFee],["Handling fee",fbm.handlingFee],["VAT",fbm.vatAmount],["Penalties",fbm.penalties]] as const], ["FBD result", fbd, [["Commission",fbd.commissionAmount],["Payment fee",fbd.paymentFeeAmount],["Pick & Pack fee",fbd.pickPackFee],["Storage fee",fbd.storageFee],["VAT",fbd.vatAmount],["Penalties",fbd.penalties]] as const]] as const).map(([title, r, lines]) => (
           <section key={title} aria-live="polite" className={`min-w-0 overflow-hidden rounded-2xl bg-[#102a43] text-white shadow-[0_18px_50px_rgba(15,42,67,.18)] ${r === (fbm.profit >= fbd.profit ? fbm : fbd) ? "ring-2 ring-emerald-400" : ""}`}>
             <div className="border-b border-white/10 p-6">
-              <p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300">{title}</p>
-              <p className={`mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl ${r.profit < 0 ? "text-red-400" : ""}`}>{money(r.profit)}</p>
+              <p className="text-sm font-semibold text-emerald-200">{title}</p>
+              <p className={`mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${r.profit < 0 ? "text-red-400" : ""}`}>{money(r.profit)}</p>
               <p className="mt-2 text-sm leading-6 text-slate-300">You get {money(r.profit + r.costTotal)} · Margin {r.margin.toFixed(1)}% · ROI {r.roi.toFixed(1)}%</p>
             </div>
             <dl className="grid min-w-0 gap-px bg-white/10 sm:grid-cols-2">{lines.map(([label,value]) => <div key={label} className="min-w-0 bg-[#102a43] p-4"><dt className="text-xs font-semibold text-slate-400">− {label}</dt><dd className="mt-1 text-base font-bold">{money(value)}</dd></div>)}</dl>

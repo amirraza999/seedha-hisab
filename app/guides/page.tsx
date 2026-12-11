@@ -45,7 +45,7 @@ export default function GuidesPage() {
       <main>
         <section className="border-b border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-            <h1 className="max-w-4xl text-4xl font-black tracking-[-.04em] text-[#102a43] sm:text-6xl">
+            <h1 className="max-w-4xl text-4xl font-extrabold tracking-[-.04em] text-[#102a43] sm:text-6xl">
               Pakistan tax, salary and money guides
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
@@ -70,7 +70,7 @@ export default function GuidesPage() {
           </div>
         </section>
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <h2 className="text-xl font-black text-[#102a43]">Featured references</h2>
+          <h2 className="text-xl font-extrabold text-[#102a43]">Featured references</h2>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             {featured.map((guide) => (
               <Link
@@ -78,10 +78,10 @@ export default function GuidesPage() {
                 href={`/guides/${guide.slug}`}
                 className="group rounded-2xl bg-[#102a43] p-6 text-white shadow-lg"
               >
-                <p className="text-xs font-extrabold uppercase tracking-[.14em] text-emerald-300">
+                <p className="text-sm font-semibold text-emerald-200">
                   {guide.category}
                 </p>
-                <h2 className="mt-4 text-2xl font-black leading-8">
+                <h2 className="mt-4 text-2xl font-extrabold leading-8">
                   {guide.title}
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
@@ -117,7 +117,7 @@ export default function GuidesPage() {
                   key={category.slug}
                   className="group rounded-2xl border border-slate-200 p-5 hover:border-emerald-300"
                 >
-                  <h3 className="font-black text-[#102a43]">{category.name}</h3>
+                  <h3 className="font-extrabold text-[#102a43]">{category.name}</h3>
                   <p className="mt-3 text-sm leading-6 text-slate-500">
                     {category.description}
                   </p>

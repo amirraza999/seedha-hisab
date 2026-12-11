@@ -119,7 +119,7 @@ export default async function ToolPage({
         </nav>
         <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-2xl font-black tracking-[-.03em] text-[#102a43] sm:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-[-.03em] text-[#102a43] sm:text-4xl">
               {tool.name}
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base">
@@ -157,7 +157,7 @@ export default async function ToolPage({
           <CalculatorClient slug={slug as ToolSlug} />
         </section>
         <section className="border-t border-slate-200 pt-10">
-          <h2 className="text-xl font-black text-[#102a43]">The short answer</h2>
+          <h2 className="text-xl font-extrabold text-[#102a43]">The short answer</h2>
           <p className="mt-3 max-w-3xl text-lg leading-8 text-slate-600">
             {d.answer}
           </p>
@@ -184,7 +184,7 @@ export default async function ToolPage({
           <div className="flex items-start gap-3">
             <Info className="mt-1 shrink-0 text-[#087f5b]" />
             <div>
-              <h2 className="text-xl font-black text-[#102a43]">
+              <h2 className="text-xl font-extrabold text-[#102a43]">
                 {d.period}
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600">
@@ -215,7 +215,7 @@ export default async function ToolPage({
         </section>
         {relatedGuides.length > 0 && (
           <section className="py-12">
-            <h2 className="text-2xl font-black text-[#102a43]">
+            <h2 className="text-2xl font-extrabold text-[#102a43]">
               Related Guides
             </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -243,7 +243,7 @@ export default async function ToolPage({
         )}
         {related.length > 0 && (
           <section className="py-14">
-            <h2 className="text-2xl font-black text-[#102a43]">Related calculators</h2>
+            <h2 className="text-2xl font-extrabold text-[#102a43]">Related calculators</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {related.map((t) => (
                 <Link

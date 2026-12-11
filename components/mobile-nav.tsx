@@ -34,7 +34,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="right" className="w-[min(88vw,22rem)] bg-white p-0">
         <SheetHeader className="border-b border-slate-200 p-6 pr-12 text-left">
-          <SheetTitle className="text-xl font-black text-[#102a43]">
+          <SheetTitle className="text-xl font-extrabold text-[#102a43]">
             Seedha <span className="text-[#087f5b]">Hisab</span>
           </SheetTitle>
           <SheetDescription>Pakistan money calculators</SheetDescription>

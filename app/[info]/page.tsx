@@ -208,7 +208,7 @@ export default async function InfoPage({
     <>
       <SiteHeader />
       <main className="mx-auto min-h-[65vh] max-w-4xl px-4 py-14 sm:px-6">
-        <h1 className="text-4xl font-black tracking-tight text-[#102a43]">
+        <h1 className="text-4xl font-extrabold tracking-tight text-[#102a43]">
           {page.title}
         </h1>
         <p className="mt-5 text-lg leading-8 text-slate-600">{page.intro}</p>

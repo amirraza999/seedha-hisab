@@ -14,7 +14,7 @@ export default function NotFound() {
       <main className="mx-auto grid min-h-[65vh] max-w-2xl place-items-center px-4 text-center">
         <div>
           <Search className="mx-auto text-[#087f5b]" size={38} />
-          <h1 className="mt-5 text-4xl font-black text-[#102a43]">
+          <h1 className="mt-5 text-4xl font-extrabold text-[#102a43]">
             This page does not calculate.
           </h1>
           <p className="mt-4 text-slate-600">

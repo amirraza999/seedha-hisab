@@ -21,9 +21,9 @@ export function GuideSearch({ guides }: { guides: Guide[] }) {
     <p className="mt-4 text-sm text-slate-500" aria-live="polite">{results.length} {results.length === 1 ? "guide" : "guides"}</p>
     {results.length ? <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{results.map(guide=><Link key={guide.slug} href={`/guides/${guide.slug}`} className="group flex min-h-60 flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-400">
       <div className="flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-500">{guide.category}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">{guide.freshness}</span></div>
-      <h3 className="mt-5 text-xl font-black leading-7 tracking-tight text-[#102a43]">{guide.title}</h3>
+      <h3 className="mt-5 text-xl font-extrabold leading-7 tracking-tight text-[#102a43]">{guide.title}</h3>
       <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{guide.description}</p>
       <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#087f5b]">Read guide <ArrowRight size={16} className="transition motion-safe:group-hover:translate-x-1"/></span>
-    </Link>)}</div> : <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><h3 className="font-black text-[#102a43]">No matching guide</h3><p className="mt-2 text-sm text-slate-500">Try a broader word such as tax, profit, bill or property.</p></div>}
+    </Link>)}</div> : <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><h3 className="font-extrabold text-[#102a43]">No matching guide</h3><p className="mt-2 text-sm text-slate-500">Try a broader word such as tax, profit, bill or property.</p></div>}
   </div>;
 }

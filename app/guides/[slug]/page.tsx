@@ -128,7 +128,7 @@ function CategoryPage({ slug }: { slug: string }) {
               <span className="mx-2">/</span>
               <span className="text-slate-800">{category.name}</span>
             </nav>
-            <h1 className="mt-9 text-4xl font-black tracking-[-.04em] text-[#102a43] sm:text-6xl">
+            <h1 className="mt-9 text-4xl font-extrabold tracking-[-.04em] text-[#102a43] sm:text-6xl">
               {category.name} Guides
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
@@ -144,7 +144,7 @@ function CategoryPage({ slug }: { slug: string }) {
                 key={item.slug}
                 className="group rounded-2xl border border-slate-200 p-6 hover:border-emerald-300"
               >
-                <h2 className="text-2xl font-black text-[#102a43]">
+                <h2 className="text-2xl font-extrabold text-[#102a43]">
                   {item.title}
                 </h2>
                 <p className="mt-3 leading-7 text-slate-600">
@@ -163,7 +163,7 @@ function CategoryPage({ slug }: { slug: string }) {
         </section>
         <section className="border-t border-slate-200 bg-[#f6f9fc]">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-            <h2 className="text-xl font-black text-[#102a43]">Related tools</h2>
+            <h2 className="text-xl font-extrabold text-[#102a43]">Related tools</h2>
             <div className="mt-5 flex flex-wrap gap-3">
               {toolSlugs.map((slug) => {
                 const tool = getTool(slug);
@@ -268,7 +268,7 @@ function GuidePage({ slug }: { slug: string }) {
                 <span className="mx-2">/</span>
                 <Link href={`/guides/${categorySlug}`}>{guide.category}</Link>
               </nav>
-              <h1 className="mt-9 max-w-4xl text-4xl font-black tracking-[-.045em] text-[#102a43] sm:text-6xl">
+              <h1 className="mt-9 max-w-4xl text-4xl font-extrabold tracking-[-.045em] text-[#102a43] sm:text-6xl">
                 {guide.title}
               </h1>
               <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold">
@@ -280,7 +280,7 @@ function GuidePage({ slug }: { slug: string }) {
                 </span>
               </div>
               <div className="mt-8 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm">
-                <h2 className="text-xl font-black text-[#102a43]">Direct answer</h2>
+                <h2 className="text-xl font-extrabold text-[#102a43]">Direct answer</h2>
                 <p className="mt-3 text-lg font-semibold leading-8 text-[#102a43]">
                   {guide.directAnswer}
                 </p>
@@ -291,7 +291,7 @@ function GuidePage({ slug }: { slug: string }) {
             <section className="rounded-2xl bg-[#102a43] p-6 text-white sm:p-8">
               <div className="flex items-center gap-3 text-emerald-300">
                 <Lightbulb size={22} />
-                <h2 className="text-xl font-black">Key takeaways</h2>
+                <h2 className="text-xl font-extrabold">Key takeaways</h2>
               </div>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {guide.takeaways.map((item) => (
@@ -327,7 +327,7 @@ function GuidePage({ slug }: { slug: string }) {
             </div>
             {guide.table && (
               <section className="mt-12">
-                <h2 className="text-3xl font-black tracking-tight text-[#102a43]">
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#102a43]">
                   {guide.table.title}
                 </h2>
                 <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
@@ -371,7 +371,7 @@ function GuidePage({ slug }: { slug: string }) {
             )}
             {guide.visual && (
               <figure className="mt-12 rounded-2xl border border-slate-200 bg-[#f6f9fc] p-6 sm:p-8">
-                <h2 className="text-2xl font-black text-[#102a43]">
+                <h2 className="text-2xl font-extrabold text-[#102a43]">
                   {guide.visual.title}
                 </h2>
                 <div className="mt-7 space-y-5">
@@ -403,7 +403,7 @@ function GuidePage({ slug }: { slug: string }) {
             )}
             <section className="mt-12 rounded-3xl border border-emerald-200 bg-emerald-50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
               <div>
-                <h2 className="text-2xl font-black text-[#102a43]">
+                <h2 className="text-2xl font-extrabold text-[#102a43]">
                   Use the transparent calculator
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -421,13 +421,13 @@ function GuidePage({ slug }: { slug: string }) {
             </section>
             {guide.faqs.length > 0 && (
               <section className="mt-12">
-                <h2 className="text-3xl font-black text-[#102a43]">
+                <h2 className="text-3xl font-extrabold text-[#102a43]">
                   Quick answers
                 </h2>
                 <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200">
                   {guide.faqs.map((item) => (
                     <div className="p-6" key={item.question}>
-                      <h3 className="font-black text-[#102a43]">
+                      <h3 className="font-extrabold text-[#102a43]">
                         {item.question}
                       </h3>
                       <p className="mt-2 leading-7 text-slate-600">
@@ -442,7 +442,7 @@ function GuidePage({ slug }: { slug: string }) {
               <div className="flex items-center gap-3">
                 <ShieldCheck className="text-[#087f5b]" />
                 <div>
-                  <h2 className="text-2xl font-black text-[#102a43]">
+                  <h2 className="text-2xl font-extrabold text-[#102a43]">
                     How this guide was checked
                   </h2>
                 </div>
@@ -494,7 +494,7 @@ function GuidePage({ slug }: { slug: string }) {
             </section>
             {related.length > 0 && (
               <section className="mt-12">
-                <h2 className="text-xl font-black text-[#102a43]">Continue learning</h2>
+                <h2 className="text-xl font-extrabold text-[#102a43]">Continue learning</h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-3">
                   {related.map((item) => (
                     <Link
@@ -502,7 +502,7 @@ function GuidePage({ slug }: { slug: string }) {
                       href={`/guides/${item.slug}`}
                       className="group rounded-2xl border border-slate-200 p-5 hover:border-emerald-300"
                     >
-                      <h3 className="font-black leading-6 text-[#102a43]">
+                      <h3 className="font-extrabold leading-6 text-[#102a43]">
                         {item.title}
                       </h3>
                       <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#087f5b]">

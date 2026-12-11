@@ -26,7 +26,7 @@ export function ToolsByCategory() {
             className="scroll-mt-24"
           >
             <div className="mb-4">
-              <h2 className="text-xl font-black text-[#102a43]">{category}</h2>
+              <h2 className="text-xl font-extrabold text-[#102a43]">{category}</h2>
               <p className="mt-1 text-sm text-slate-500">
                 {categoryBlurb[category]}
               </p>

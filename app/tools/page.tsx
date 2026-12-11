@@ -41,7 +41,7 @@ export default function ToolsPage() {
       />
       <SiteHeader />
       <main className="mx-auto min-h-[65vh] max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="text-3xl font-black tracking-[-.035em] text-[#102a43] sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-[-.035em] text-[#102a43] sm:text-4xl">
           All Pakistan calculators
         </h1>
         <p className="mt-2 mb-6 max-w-3xl leading-7 text-slate-600">

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 import { coreKeywords, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -9,9 +9,9 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_ID;
 
-const inter = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans-face",
   display: "swap",
 });
 const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
@@ -99,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-PK" className={`${inter.variable} ${notoNastaliqUrdu.variable}`}>
+    <html lang="en-PK" className={`${sans.variable} ${notoNastaliqUrdu.variable}`}>
       <body className="antialiased">
         {children}
         <PwaRegister />

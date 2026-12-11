@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ToolsByCategory } from "@/components/tools-by-category";
 import { HomeSearch } from "@/components/home-search";
+import { HeroSalarySlip } from "@/components/hero-salary-slip";
 import { quickLinks } from "@/lib/tools";
 import { guides } from "@/lib/guides";
 import { coreKeywords, SITE_URL } from "@/lib/seo";
@@ -59,48 +60,31 @@ export default function Home() {
       />
       <SiteHeader />
       <main>
-        <section className="relative overflow-hidden border-b border-slate-200 bg-[#f6f9fc]">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
-            <div className="text-center lg:text-left">
-              <h1 className="text-3xl font-black tracking-[-.04em] text-[#102a43] sm:text-4xl lg:text-5xl">
-                Pakistan’s smarter money calculators.
+        <section className="border-b border-slate-200 bg-[#f6f9fc]">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+            <div>
+              <h1 className="max-w-xl text-[2.1rem] font-extrabold leading-[1.05] tracking-[-.03em] text-[#102a43] text-balance sm:text-5xl lg:text-[3.4rem]">
+                Work out your tax, bijli bill and profit yourself.
               </h1>
-              <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600 lg:mx-0">
-                Tax, salary, bills, property, Zakat and online-selling profit —
-                pick a calculator and get your answer in seconds.
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+                Free calculators built on Pakistani rules: FBR salary slabs,
+                NEPRA tariffs, marla standards and Daraz fees. No sign-up, and
+                what you type stays on your phone.
               </p>
               <HomeSearch />
-              <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
-                <span className="self-center text-xs font-bold text-slate-500">
-                  Popular:
-                </span>
+              <nav aria-label="Popular calculators" className="mt-4 flex flex-wrap gap-2">
                 {quickLinks.map((q) => (
                   <Link
                     key={q.slug}
                     href={`/tools/${q.slug}`}
-                    className="inline-flex min-h-9 items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-[#102a43] hover:border-emerald-400 hover:text-[#087f5b]"
+                    className="inline-flex min-h-9 items-center rounded-full border border-slate-300 bg-white px-3.5 text-sm font-semibold text-[#102a43] hover:border-[#087f5b] hover:text-[#087f5b]"
                   >
                     {q.label}
                   </Link>
                 ))}
-              </div>
-              <p className="mt-4 text-xs font-semibold text-slate-500">
-                <BadgeCheck size={14} className="mr-1 inline text-[#087f5b]" />
-                Free · No registration · Your inputs stay on your device
-              </p>
+              </nav>
             </div>
-            <div className="relative hidden overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_28px_70px_rgba(15,42,67,.16)] ring-1 ring-slate-200/70 lg:block">
-              {/* Native images avoid a Vinext hydration mismatch while preserving intrinsic sizing. */}
-              <img
-                src="/images/pakistan-money-calculators-hero.webp"
-                alt="Calculator with tax, salary, delivery, electricity and property planning tools"
-                width={1200}
-                height={800}
-                fetchPriority="high"
-                decoding="async"
-                className="h-auto w-full"
-              />
-            </div>
+            <HeroSalarySlip />
           </div>
         </section>
 
@@ -108,7 +92,7 @@ export default function Home() {
           id="tools"
           className="mx-auto max-w-7xl scroll-mt-20 px-4 py-8 sm:px-6 sm:py-12"
         >
-          <h2 className="mb-4 text-2xl font-black tracking-tight text-[#102a43]">
+          <h2 className="mb-4 text-2xl font-extrabold tracking-tight text-[#102a43]">
             All calculators
           </h2>
           <ToolsByCategory />
@@ -131,7 +115,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <h3 className="text-2xl font-black tracking-tight text-[#102a43]">
+                  <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
                     Know the profit after delivery failures and real costs.
                   </h3>
                   <p className="mt-3 leading-7 text-slate-600">
@@ -167,7 +151,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="p-6 sm:p-7">
-                  <h3 className="text-2xl font-black tracking-tight text-[#102a43]">
+                  <h3 className="text-2xl font-extrabold tracking-tight text-[#102a43]">
                     Measure land, estimate bills and plan personal finances.
                   </h3>
                   <p className="mt-3 leading-7 text-slate-600">
@@ -280,7 +264,7 @@ export default function Home() {
                     className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-emerald-300"
                   >
                     <p className="text-xs font-semibold text-slate-500">{guide.category}</p>
-                    <h3 className="mt-2 text-xl font-black leading-7 text-[#102a43]">
+                    <h3 className="mt-2 text-xl font-extrabold leading-7 text-[#102a43]">
                       {guide.title}
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">

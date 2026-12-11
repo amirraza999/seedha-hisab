@@ -14,7 +14,7 @@ export function HomeSearch() {
     return tools.filter(t => `${t.name} ${t.description} ${t.category} ${t.urdu}`.toLowerCase().includes(expanded)).slice(0, 5);
   }, [query]);
   return (
-    <div id="find-tool" className="relative mx-auto mt-8 max-w-2xl text-left">
+    <div id="find-tool" className="relative mt-6 max-w-xl text-left">
       <Search className="pointer-events-none absolute left-5 top-4 text-slate-500" aria-hidden="true" size={22} />
       <label htmlFor="tool-search" className="sr-only">Search calculators</label>
       <input id="tool-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="What do you want to calculate?" className="h-14 w-full rounded-2xl border border-slate-200 bg-white pl-14 pr-5 text-base shadow-[0_12px_32px_rgba(15,42,67,.08)] outline-none transition placeholder:text-slate-500 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100" />
